@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Shop — Maison{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>{% if selected_category %}{{ selected_category.name }}{% elif query %}Search: "{{ query }}"{% else %}All Products{% endif %}</h1>
+  <p>{{ products|length }} product{{ products|length|pluralize }} found</p>
+</div>
+
+<div class="section">
+  <div class="layout-sidebar">
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <a href="{% url 'store:product_list' %}" class="sidebar-link {% if not selected_category %}active{% endif %}">All Products</a>
+      {% for cat in categories %}
+      <a href="{% url 'store:category' cat.slug %}" class="sidebar-link {% if selected_category.slug == cat.slug %}active{% endif %}">{{ cat.name }}</a>
+      {% endfor %}
+      <br>
+      <form method="get" action="{% url 'store:product_list' %}" class="search-bar">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search..." class="form-control">
+        <button type="submit" class="btn btn-primary btn-sm">Go</button>
+      </form>
+    </aside>
+
+    <main>
+      {% if products %}
+      <div class="product-grid">
+        {% for product in products %}
+        <a href="{% url 'store:product_detail' product.slug %}" class="product-card">
+          <div class="product-card-img">
+            {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}🛍️{% endif %}
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-cat">{{ product.category.name }}</div>
+            <div class="product-card-name">{{ product.name }}</div>
+            <div class="product-card-price">
+              <span class="price-current">₹{{ product.effective_price }}</span>
+              {% if product.is_on_sale %}
+              <span class="price-original">₹{{ product.price }}</span>
+              <span class="badge-sale">-{{ product.discount_percent }}%</span>
+              {% endif %}
+            </div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div style="text-align:center;padding:4rem 2rem;">
+        <p style="font-size:3rem;">🔍</p>
+        <h3 style="font-family:'Playfair Display',serif;margin:1rem 0 0.5rem;">No products found</h3>
+        <p style="color:#666;">Try a different search or browse all categories.</p>
+        <a href="{% url 'store:product_list' %}" class="btn btn-primary" style="margin-top:1rem;">View All</a>
+      </div>
+      {% endif %}
+    </main>
+  </div>
+</div>
+{% endblock %}

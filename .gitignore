@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django local settings / sensitive data
+.env
+local_settings.py
+
+# Databases (Visible in your file explorer)
+db.sqlite3
+db.sqlite3-journal
+
+# Media and Static uploads (Don't commit user-uploaded images or collected assets)
+media/
+staticfiles/
+
+# Virtual Environment (Visible in your file explorer as 'venv')
+venv/
+ENV/
+env/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# IDEs and editors
+.vscode/
+.idea/

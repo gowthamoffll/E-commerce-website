@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — Maison{% endblock %}
+{% block content %}
+
+<div class="section">
+  <p style="margin-bottom:1.5rem;font-size:0.85rem;">
+    <a href="{% url 'store:home' %}" style="color:#666;text-decoration:none;">Home</a> /
+    <a href="{% url 'store:category' product.category.slug %}" style="color:#666;text-decoration:none;">{{ product.category.name }}</a> /
+    {{ product.name }}
+  </p>
+
+  <div class="product-detail-grid">
+    <div class="product-detail-img">
+      {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}🛍️{% endif %}
+    </div>
+
+    <div class="product-meta">
+      <div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.08em;color:#7a8c6e;font-weight:600;">{{ product.category.name }}</div>
+      <h1>{{ product.name }}</h1>
+
+      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+        <span class="product-price-large">₹{{ product.effective_price }}</span>
+        {% if product.is_on_sale %}
+        <span class="price-original" style="font-size:1.2rem;">₹{{ product.price }}</span>
+        <span class="badge-sale">{{ product.discount_percent }}% OFF</span>
+        {% endif %}
+      </div>
+
+      <div>
+        {% if product.stock > 0 %}
+        <span class="stock-badge in-stock">✓ In Stock ({{ product.stock }} available)</span>
+        {% else %}
+        <span class="stock-badge out-of-stock">✗ Out of Stock</span>
+        {% endif %}
+      </div>
+
+      <p style="color:#555;line-height:1.7;">{{ product.description }}</p>
+
+      {% if product.stock > 0 %}
+      <a href="{% url 'cart:add_to_cart' product.id %}" class="btn btn-primary" style="width:fit-content;padding:0.85rem 2rem;font-size:1rem;">
+        Add to Cart
+      </a>
+      {% else %}
+      <button class="btn btn-outline" disabled>Out of Stock</button>
+      {% endif %}
+
+      <div style="border-top:1px solid #d8cfc4;padding-top:1rem;font-size:0.85rem;color:#666;">
+        <p>SKU: #{{ product.id }} &nbsp;|&nbsp; Category: {{ product.category.name }}</p>
+      </div>
+    </div>
+  </div>
+
+  {% if related %}
+  <div style="margin-top:4rem;">
+    <h2 class="section-title">You May Also Like</h2>
+    <div class="product-grid">
+      {% for p in related %}
+      <a href="{% url 'store:product_detail' p.slug %}" class="product-card">
+        <div class="product-card-img">
+          {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}">{% else %}🛍️{% endif %}
+        </div>
+        <div class="product-card-body">
+          <div class="product-card-name">{{ p.name }}</div>
+          <div class="product-card-price">
+            <span class="price-current">₹{{ p.effective_price }}</span>
+          </div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

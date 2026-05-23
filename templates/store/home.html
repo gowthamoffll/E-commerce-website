@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}E-commerece — Home{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>Curated goods, timeless quality</h1>
+    <p>Discover handpicked products crafted for everyday elegance.</p>
+    <a href="{% url 'store:product_list' %}" class="btn btn-outline-light">Browse Collection</a>
+  </div>
+</div>
+
+{% if categories %}
+<div class="section">
+  <h2 class="section-title">Shop by Category</h2>
+  <div class="category-grid">
+    {% for cat in categories %}
+    <a href="{% url 'store:category' cat.slug %}" class="category-card">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if featured %}
+<div class="section">
+  <h2 class="section-title">Featured Products</h2>
+  <div class="product-grid">
+    {% for product in featured %}
+    <a href="{% url 'store:product_detail' product.slug %}" class="product-card">
+      <div class="product-card-img">
+        {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}🛍️{% endif %}
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">{{ product.category.name }}</div>
+        <div class="product-card-name">{{ product.name }}</div>
+        <div class="product-card-price">
+          <span class="price-current">₹{{ product.effective_price }}</span>
+          {% if product.is_on_sale %}
+          <span class="price-original">₹{{ product.price }}</span>
+          <span class="badge-sale">-{{ product.discount_percent }}%</span>
+          {% endif %}
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% if new_arrivals %}
+<div class="section">
+  <h2 class="section-title">New Arrivals</h2>
+  <div class="product-grid">
+    {% for product in new_arrivals %}
+    <a href="{% url 'store:product_detail' product.slug %}" class="product-card">
+      <div class="product-card-img">
+        {% if product.image %}<img src="{{ product.image.url }}" alt="{{ product.name }}">{% else %}📦{% endif %}
+      </div>
+      <div class="product-card-body">
+        <div class="product-card-cat">{{ product.category.name }}</div>
+        <div class="product-card-name">{{ product.name }}</div>
+        <div class="product-card-price">
+          <span class="price-current">₹{{ product.effective_price }}</span>
+          {% if product.is_on_sale %}
+          <span class="price-original">₹{{ product.price }}</span>
+          <span class="badge-sale">-{{ product.discount_percent }}%</span>
+          {% endif %}
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}

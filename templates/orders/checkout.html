@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}Checkout — Maison{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <h1>Checkout</h1>
+  <p>Complete your order</p>
+</div>
+
+<div class="section">
+  <div style="display:grid;grid-template-columns:1fr 340px;gap:2rem;align-items:start;">
+    <div>
+      <form method="post">
+        {% csrf_token %}
+        <div style="background:white;border:1px solid #d8cfc4;border-radius:8px;padding:2rem;margin-bottom:1.5rem;">
+          <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;">Contact Information</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" name="first_name" value="{{ form.first_name.value|default:'' }}" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" name="last_name" value="{{ form.last_name.value|default:'' }}" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" value="{{ form.email.value|default:'' }}" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Phone</label>
+              <input type="text" name="phone" value="{{ form.phone.value|default:'' }}" class="form-control" required>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:white;border:1px solid #d8cfc4;border-radius:8px;padding:2rem;margin-bottom:1.5rem;">
+          <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;">Shipping Address</h3>
+          <div class="form-group">
+            <label>Street Address</label>
+            <textarea name="address" class="form-control" rows="2" required>{{ form.address.value|default:'' }}</textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" name="city" value="{{ form.city.value|default:'' }}" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>State / Province</label>
+              <input type="text" name="state" value="{{ form.state.value|default:'' }}" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>ZIP / Postal Code</label>
+              <input type="text" name="zip_code" value="{{ form.zip_code.value|default:'' }}" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label>Country</label>
+              <input type="text" name="country" value="{{ form.country.value|default:'US' }}" class="form-control" required>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:white;border:1px solid #d8cfc4;border-radius:8px;padding:2rem;margin-bottom:1.5rem;">
+          <h3 style="font-family:'Playfair Display',serif;margin-bottom:1.5rem;">Order Notes (Optional)</h3>
+          <div class="form-group">
+            <textarea name="notes" class="form-control" rows="3" placeholder="Any special instructions...">{{ form.notes.value|default:'' }}</textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="padding:0.9rem 2.5rem;font-size:1.05rem;">Place Order →</button>
+      </form>
+    </div>
+
+    <div class="cart-summary">
+      <h3 style="font-family:'Playfair Display',serif;margin-bottom:1rem;">Your Order</h3>
+      {% for item in cart.items.all %}
+      <div style="display:flex;justify-content:space-between;font-size:0.9rem;margin-bottom:0.6rem;padding-bottom:0.6rem;border-bottom:1px solid #f0ece6;">
+        <span>{{ item.product.name }} <span style="color:#999;">×{{ item.quantity }}</span></span>
+        <span style="font-weight:600;">₹{{ item.subtotal }}</span>
+      </div>
+      {% endfor %}
+      <div class="cart-summary-row" style="margin-top:0.5rem;"><span>Subtotal</span><span>₹{{ cart.total }}</span></div>
+      <div class="cart-summary-row"><span>Shipping</span><span style="color:#7a8c6e;">Free</span></div>
+      <div class="cart-summary-row cart-summary-total"><strong>Total</strong><strong>₹{{ cart.total }}</strong></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

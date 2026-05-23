@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Profile — Maison{% endblock %}
+{% block content %}
+<div class="section" style="max-width:600px;">
+  <h1 style="font-family:'Playfair Display',serif;margin-bottom:2rem;">My Profile</h1>
+  <div style="background:white;border:1px solid #d8cfc4;border-radius:8px;padding:2rem;">
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p style="margin-top:0.75rem;"><strong>Email:</strong> {{ user.email|default:"—" }}</p>
+    <p style="margin-top:0.75rem;"><strong>Member since:</strong> {{ user.date_joined|date:"F Y" }}</p>
+    <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="{% url 'orders:order_list' %}" class="btn btn-primary">My Orders</a>
+      <a href="{% url 'accounts:logout' %}" class="btn btn-outline">Logout</a>
+    </div>
+  </div>
+</div>
+{% endblock %}
